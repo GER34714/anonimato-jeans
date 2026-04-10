@@ -13,31 +13,33 @@
   <meta name="theme-color" content="#111111" />
   <style>
     :root {
-      --bg: #0f0f12;
-      --bg-soft: #17171d;
-      --card: rgba(255,255,255,.06);
-      --card-strong: rgba(255,255,255,.1);
-      --text: #f5f2f0;
-      --muted: #cbbfb9;
+      --bg: #120f1e;
+      --bg-soft: #1b162b;
+      --card: rgba(255,255,255,.07);
+      --card-strong: rgba(255,255,255,.11);
+      --text: #fff8fc;
+      --muted: #d8cad8;
       --line: rgba(255,255,255,.12);
-      --accent: #d0a38f;
-      --accent-2: #f0d5c8;
-      --shadow: 0 20px 45px rgba(0,0,0,.28);
+      --accent: #ff4fa3;
+      --accent-2: #ffc7e5;
+      --accent-3: #a96bff;
+      --shadow: 0 20px 45px rgba(0,0,0,.32);
       --radius: 24px;
       --header-h: 82px;
     }
 
     body.light {
-      --bg: #f5efea;
-      --bg-soft: #ffffff;
-      --card: rgba(0,0,0,.04);
-      --card-strong: rgba(0,0,0,.06);
-      --text: #141316;
-      --muted: #635b58;
-      --line: rgba(0,0,0,.08);
-      --accent: #a86f5a;
-      --accent-2: #f0d5c8;
-      --shadow: 0 20px 45px rgba(0,0,0,.08);
+      --bg: #f6eef4;
+      --bg-soft: #fbf6fa;
+      --card: rgba(255,248,252,.78);
+      --card-strong: rgba(255,244,250,.92);
+      --text: #2c1f2c;
+      --muted: #7d6979;
+      --line: rgba(112,72,104,.12);
+      --accent: #d85d98;
+      --accent-2: #b07cff;
+      --accent-3: #ef9fc6;
+      --shadow: 0 20px 45px rgba(112,55,96,.10);
     }
 
     * { box-sizing: border-box; }
@@ -46,7 +48,8 @@
       margin: 0;
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at top, rgba(208,163,143,.12), transparent 30%),
+        radial-gradient(circle at top left, rgba(255,79,163,.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(169,107,255,.16), transparent 30%),
         linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 90%, black 10%) 100%);
       color: var(--text);
       min-height: 100vh;
@@ -60,7 +63,7 @@
     button { cursor: pointer; }
 
     .container {
-      width: min(1200px, calc(100% - 28px));
+      width: min(1280px, calc(100% - 54px));
       margin-inline: auto;
     }
 
@@ -74,7 +77,7 @@
     }
 
     body.light .site-header {
-      background: rgba(255,255,255,.72);
+      background: rgba(249,242,247,.82);
     }
 
     .header-inner {
@@ -135,11 +138,47 @@
     .cta-btn,
     .ghost-btn,
     .small-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       border: 1px solid var(--line);
-      background: var(--card);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 86%, white 14%), var(--card));
       color: var(--text);
       border-radius: 999px;
-      transition: .2s ease;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.16);
+    }
+
+    .icon-btn::before,
+    .menu-toggle::before,
+    .cta-btn::before,
+    .ghost-btn::before,
+    .small-btn::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.06) 34%, transparent 58%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .icon-btn::after,
+    .menu-toggle::after,
+    .cta-btn::after,
+    .ghost-btn::after,
+    .small-btn::after {
+      content: "";
+      position: absolute;
+      top: -140%;
+      left: -38%;
+      width: 44%;
+      height: 300%;
+      transform: rotate(24deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+      opacity: 0;
+      transition: opacity .22s ease, transform .55s ease;
+      pointer-events: none;
     }
 
     .desktop-nav a,
@@ -159,9 +198,19 @@
     .cta-btn:hover,
     .ghost-btn:hover,
     .small-btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(208,163,143,.45);
-      background: color-mix(in srgb, var(--card) 70%, var(--accent) 30%);
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 68%, white 32%);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 48%, white 18%), color-mix(in srgb, var(--card) 60%, var(--accent) 40%));
+      box-shadow: 0 16px 34px rgba(0,0,0,.16), 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+
+    .icon-btn:hover::after,
+    .menu-toggle:hover::after,
+    .cta-btn:hover::after,
+    .ghost-btn:hover::after,
+    .small-btn:hover::after {
+      opacity: 1;
+      transform: translateX(190%) rotate(24deg);
     }
 
     .header-actions {
@@ -203,13 +252,13 @@
     }
 
     .hero {
-      padding: 26px 0 24px;
+      padding: 44px 0 34px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 20px;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 34px;
       align-items: stretch;
     }
 
@@ -246,9 +295,9 @@
       width: fit-content;
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(208,163,143,.12);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
       color: var(--accent-2);
-      border: 1px solid rgba(208,163,143,.2);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
       font-size: .84rem;
       letter-spacing: .04em;
       text-transform: uppercase;
@@ -285,7 +334,7 @@
     }
 
     .cta-btn {
-      background: linear-gradient(135deg, var(--accent), #8c5f4d);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border: none;
     }
@@ -318,7 +367,7 @@
     }
 
     .hero-visual {
-      padding: 12px;
+      padding: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -327,12 +376,43 @@
     }
 
     .hero-visual img {
+      width: min(100%, 460px);
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 20px;
+      margin-inline: auto;
+    }
+
+    .promo-banner-section {
+      padding: 8px 0 10px;
+    }
+
+    .promo-banner-wrap {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+
+    .promo-banner-wrap img {
       width: 100%;
       height: 100%;
-      min-height: 520px;
       object-fit: cover;
-      object-position: center top;
-      border-radius: 20px;
+      object-position: center;
+      display: block;
+    }
+
+    .promo-banner-glow {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 42%;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.26));
+      pointer-events: none;
     }
 
     .info-strip {
@@ -367,8 +447,8 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 16px;
-      margin: 30px 0 18px;
+      gap: 18px;
+      margin: 42px 0 22px;
     }
 
     .section-head h2 {
@@ -386,7 +466,7 @@
     }
 
     .catalog-shell {
-      padding: 18px;
+      padding: 28px;
     }
 
     .catalog-toolbar {
@@ -415,8 +495,8 @@
     }
 
     .filter-chip.active {
-      background: rgba(208,163,143,.16);
-      border-color: rgba(208,163,143,.35);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
       color: var(--accent-2);
     }
 
@@ -445,7 +525,7 @@
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 22px;
     }
 
     .product-card {
@@ -461,7 +541,7 @@
 
     .product-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(208,163,143,.38);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
       box-shadow: var(--shadow);
     }
 
@@ -490,7 +570,7 @@
       z-index: 2;
       padding: 8px 10px;
       border-radius: 999px;
-      background: rgba(15,15,18,.7);
+      background: rgba(22,16,36,.76);
       color: #fff;
       font-size: .74rem;
       font-weight: 700;
@@ -555,7 +635,7 @@
     }
 
     .small-btn.primary {
-      background: linear-gradient(135deg, var(--accent), #8c5f4d);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border: none;
     }
@@ -693,7 +773,7 @@
 
     .floating-cart {
       bottom: 88px;
-      background: linear-gradient(135deg, var(--accent), #8c5f4d);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
     }
 
@@ -859,8 +939,8 @@
     }
 
     .size-btn.active {
-      background: rgba(208,163,143,.16);
-      border-color: rgba(208,163,143,.35);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
       color: var(--accent-2);
     }
 
@@ -963,8 +1043,32 @@
       color: var(--text);
     }
 
+    .summary-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .summary-controls button {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .summary-controls .summary-remove {
+      width: auto;
+      padding: 0 10px;
+      color: #ff7db8;
+    }
+
     .drawer-remove {
-      color: #ffb9b9;
+      color: #ff7db8;
       font-weight: 700;
       background: transparent;
       border: none;
@@ -1040,7 +1144,7 @@
     }
 
     body.light footer {
-      background: rgba(255,255,255,.45);
+      background: rgba(248,240,245,.72);
     }
 
     .footer-grid {
@@ -1066,10 +1170,14 @@
       .checkout-shell,
       .modal-card { grid-template-columns: 1fr; }
       .summary-card { position: static; }
-      .hero-visual img { min-height: 420px; }
+      .hero-visual img {
+        width: min(100%, 380px);
+        max-height: 420px;
+      }
     }
 
     @media (max-width: 820px) {
+      .container { width: min(100%, calc(100% - 24px)); }
       .desktop-nav { display: none; }
       .menu-toggle { display: inline-flex; }
       .hero-points,
@@ -1088,7 +1196,8 @@
       .hero-copy p,
       .section-head p { max-width: none; }
       .hero-visual img {
-        min-height: 360px;
+        width: min(100%, 320px);
+        max-height: 360px;
         object-fit: contain;
         background: rgba(255,255,255,.03);
       }
@@ -1239,6 +1348,15 @@
             <strong>Guía de talles</strong>
             <span>Visible desde el modal para resolver dudas antes de confirmar el pedido.</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-banner-section" aria-label="Banner destacado">
+      <div class="container">
+        <div class="promo-banner-wrap">
+          <img src="https://iili.io/BG4hkzb.png" alt="Banner Anonimato Jeans" />
+          <div class="promo-banner-glow"></div>
         </div>
       </div>
     </section>
@@ -1479,6 +1597,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "5491100000000";
+    const CART_STORAGE_KEY = "anonimato-cart-v2";
 
     const products = [
       {
@@ -1534,7 +1653,7 @@
     ];
 
     const categories = ["Todos", ...new Set(products.map(product => product.category))];
-    const cart = [];
+    const cart = loadCart();
 
     const catalogGrid = document.getElementById("catalogGrid");
     const filtersWrap = document.getElementById("filters");
@@ -1572,7 +1691,30 @@
       style: "currency",
       currency: "ARS",
       maximumFractionDigits: 0
-    }).format(value);
+    }).format(Number(value) || 0);
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter(item => item && item.id && item.qty > 0) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    }
+
+    function getCartTotals() {
+      return cart.reduce((acc, item) => {
+        acc.items += item.qty;
+        acc.amount += item.price * item.qty;
+        return acc;
+      }, { items: 0, amount: 0 });
+    }
 
     function showToast(message) {
       toast.textContent = message;
@@ -1637,12 +1779,13 @@
       `).join("");
 
       document.querySelectorAll("[data-open]").forEach(button => {
-        button.addEventListener("click", () => openProductModal(Number(button.dataset.open)));
+        button.addEventListener("click", () => openProductModal(Number(button.getAttribute("data-open"))));
       });
 
       document.querySelectorAll("[data-quick-add]").forEach(button => {
         button.addEventListener("click", () => {
-          const product = products.find(item => item.id === Number(button.dataset.quickAdd));
+          const product = products.find(item => item.id === Number(button.getAttribute("data-quick-add")));
+          if (!product) return;
           addToCart(product, product.sizes[0], 1);
         });
       });
@@ -1650,6 +1793,7 @@
 
     function openProductModal(productId) {
       selectedProduct = products.find(product => product.id === productId);
+      if (!selectedProduct) return;
       selectedSize = selectedProduct.sizes[0] || null;
       selectedQty = 1;
       qtyValue.textContent = selectedQty;
@@ -1713,53 +1857,95 @@
     }
 
     function addToCart(product, size, qty) {
-      const existing = cart.find(item => item.id === product.id && item.size === size);
+      const normalizedQty = Math.max(1, Number(qty) || 1);
+      const normalizedSize = size || product.sizes[0] || "Único";
+      const existing = cart.find(item => item.id === product.id && item.size === normalizedSize);
+
       if (existing) {
-        existing.qty += qty;
+        existing.qty += normalizedQty;
       } else {
         cart.push({
           id: product.id,
           name: product.name,
           image: product.image,
           price: product.price,
-          size,
-          qty
+          size: normalizedSize,
+          qty: normalizedQty
         });
       }
+
       updateCartUI();
       showToast(`${product.name} agregado al carrito`);
     }
 
+    function changeItemQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      if (!cart[index]) return;
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
     function updateCartUI() {
-      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
-      headerCartCount.textContent = totalItems;
-      floatingCartCount.textContent = totalItems;
+      const totals = getCartTotals();
+      headerCartCount.textContent = totals.items;
+      floatingCartCount.textContent = totals.items;
+      saveCart();
       renderSummary();
       renderDrawer();
     }
 
     function renderSummary() {
+      const totals = getCartTotals();
+
       if (!cart.length) {
         summaryList.innerHTML = `<p class="empty-text">Todavía no agregaste productos.</p>`;
         summaryTotal.textContent = currency(0);
         return;
       }
 
-      summaryList.innerHTML = cart.map(item => `
+      summaryList.innerHTML = cart.map((item, index) => `
         <article class="summary-item">
           <img src="${item.image}" alt="${item.name}" />
           <div>
             <strong>${item.name}</strong>
             <span>Talle ${item.size} · Cantidad ${item.qty}</span>
+            <div class="summary-controls">
+              <button type="button" data-summary-minus="${index}">−</button>
+              <button type="button" data-summary-plus="${index}">+</button>
+              <button class="summary-remove" type="button" data-summary-remove="${index}">Quitar</button>
+            </div>
           </div>
           <strong>${currency(item.price * item.qty)}</strong>
         </article>
       `).join("");
 
-      summaryTotal.textContent = currency(cart.reduce((acc, item) => acc + item.price * item.qty, 0));
+      summaryTotal.textContent = currency(totals.amount);
+
+      summaryList.querySelectorAll("[data-summary-minus]").forEach(button => {
+        button.addEventListener("click", () => changeItemQty(Number(button.getAttribute("data-summary-minus")), -1));
+      });
+
+      summaryList.querySelectorAll("[data-summary-plus]").forEach(button => {
+        button.addEventListener("click", () => changeItemQty(Number(button.getAttribute("data-summary-plus")), 1));
+      });
+
+      summaryList.querySelectorAll("[data-summary-remove]").forEach(button => {
+        button.addEventListener("click", () => removeItem(Number(button.getAttribute("data-summary-remove"))));
+      });
     }
 
     function renderDrawer() {
+      const totals = getCartTotals();
+
       if (!cart.length) {
         drawerList.innerHTML = `<p class="drawer-empty">Tu carrito está vacío.</p>`;
         drawerTotal.textContent = currency(0);
@@ -1783,28 +1969,18 @@
         </article>
       `).join("");
 
-      drawerTotal.textContent = currency(cart.reduce((acc, item) => acc + item.price * item.qty, 0));
+      drawerTotal.textContent = currency(totals.amount);
 
       drawerList.querySelectorAll("[data-minus]").forEach(button => {
-        button.addEventListener("click", () => {
-          const item = cart[Number(button.dataset.minus)];
-          if (item.qty > 1) {
-            item.qty -= 1;
-          } else {
-            cart.splice(Number(button.dataset.minus), 1);
-          }
-          updateCartUI();
-        });
+        button.addEventListener("click", () => changeItemQty(Number(button.getAttribute("data-minus")), -1));
       });
 
       drawerList.querySelectorAll("[data-plus]").forEach(button => {
-        cart[Number(button.dataset.plus)].qty += 1;
-        updateCartUI();
+        button.addEventListener("click", () => changeItemQty(Number(button.getAttribute("data-plus")), 1));
       });
 
       drawerList.querySelectorAll("[data-remove]").forEach(button => {
-        cart.splice(Number(button.dataset.remove), 1);
-        updateCartUI();
+        button.addEventListener("click", () => removeItem(Number(button.getAttribute("data-remove"))));
       });
     }
 
@@ -1834,7 +2010,7 @@
       }
 
       const orderLines = cart.map(item => `- ${item.name} | Talle ${item.size} | Cantidad ${item.qty} | ${currency(item.price * item.qty)}`);
-      const total = currency(cart.reduce((acc, item) => acc + item.price * item.qty, 0));
+      const total = currency(getCartTotals().amount);
 
       const message = [
         "Hola, quiero hacer este pedido:",
@@ -1939,8 +2115,8 @@
       }
     });
 
-    document.querySelectorAll('.mobile-menu a').forEach(link => {
-      link.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => document.getElementById("mobileMenu").classList.remove("open"));
     });
 
     applyTheme(localStorage.getItem("anonimato-theme") || "dark");
